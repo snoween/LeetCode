@@ -1,65 +1,70 @@
 class Solution:
     def shortestPathAllKeys(self, grid: list[str]) -> int:
         """
-        Solution: BFS 
-        - Find the starting point, count all keys
-        - 
+        Solution: BFS - state
+        - The state will be a tuple of list of key
+        - Denote as: 0: key not found yet, 1: key found
+        - return when the sum of list = the total key in grid (shortest path to collect all keys)
+        - If see a locker -> check if have a corresponding key or not
+        -> if not, continue
         """
+        # find the starting coors and count the total keys in the grid
         rows, cols = len(grid), len(grid[0])
-        DIRS = ((-1, 0), (1, 0), (0, -1), (0, 1))
-
         total_keys = 0
-        start_r, start_c = 0, 0
+        start_x, start_y = 0, 0
 
-        # loop through grid to find starting coordinates and count the total keys
         for r in range(rows):
             for c in range(cols):
                 if grid[r][c] == '@':
-                    start_r = r
-                    start_c = c
+                    start_x, start_y = r, c
                 elif grid[r][c].islower():
                     total_keys += 1
         
-        key_state = tuple([0] * total_keys)
-        
-        queue = deque([(start_r, start_c, key_state)])
-        visited = {(start_r, start_c, key_state)}
+        # defind deque and visited, both hold the starting coors, init_key_state: list[int]
+        init_key_state = tuple([0] * total_keys)
+        queue = deque([(start_x, start_y, init_key_state)])
+        visited = set((start_x, start_y, init_key_state))
 
+        # BFS layer
         steps = 0
-
+        DIRS = ((-1, 0), (1, 0), (0, -1), (0, 1))
         while queue:
             for _ in range(len(queue)):
-                curr_r, curr_c, state = queue.popleft()
+                x, y, state = queue.popleft()
 
-                # check if find enough key 
+                # check if found enough keys 
                 if sum(state) == total_keys:
                     return steps
                 
-                for x, y in DIRS:
-                    new_r = x + curr_r
-                    new_c = y + curr_c
+                # check neighbors
+                for dx, dy in DIRS:
+                    nx, ny = x + dx, y + dy
 
-                    if not (0 <= new_r < rows and 0 <= new_c < cols):
+                    # if out of grid -> continue
+                    if not (0 <= nx < rows and 0 <= ny < cols):
                         continue
                     
-                    cell = grid[new_r][new_c]
-                    if cell == '#':
+                    cell = grid[nx][ny]
+                    if cell == '#':     # if wall -> continue
                         continue
                     
-                    if cell.isupper():
-                        if state[ord(cell.lower()) - ord('a')] != 1:
+                    if cell.isupper():  
+                        locker_idx = ord(cell.lower()) - ord('a')
+                        if state[locker_idx] == 0:  # no corresponding key -> continue
                             continue
-
-                    next_keys = list(state)
-                    if cell.islower():
-                        index = ord(cell.lower()) - ord('a')
-                        next_keys[index] = 1
                     
-                    next_state = (new_r, new_c, tuple(next_keys))
+                    # if key -> change value in tuple by updating list
+                    list_state = list(state)
+                    if cell.islower():
+                        key_idx = ord(cell) - ord('a')
+                        list_state[key_idx] = 1
+                    
+                    # update queue and visited
+                    next_state = (nx, ny, tuple(list_state))
                     if next_state not in visited:
                         queue.append(next_state)
                         visited.add(next_state)
             
             steps += 1
-
+        
         return -1
