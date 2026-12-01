@@ -10,15 +10,13 @@ class Solution:
         """
         Solution: 
         """
-        lower = min(p.val, q.val)
-        upper = max(p.val, q.val)
-
-        while root:
-            if lower <= root.val <= upper:
-                return root
-            elif upper < root.val:
-                root = root.left
-            else:
-                root = root.right
+        if root is None or root is p or root is q:
+            return root
         
-        return root
+        left = self.lowestCommonAncestor(root.left, p, q)
+        right = self.lowestCommonAncestor(root.right, p, q)
+
+        if left is not None and right is not None:
+            return root
+        
+        return left if left is not None else right
