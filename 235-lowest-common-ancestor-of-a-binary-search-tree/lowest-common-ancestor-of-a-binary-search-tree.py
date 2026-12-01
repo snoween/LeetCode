@@ -8,7 +8,7 @@
 class Solution:
     def lowestCommonAncestor(self, root: 'TreeNode', p: 'TreeNode', q: 'TreeNode') -> 'TreeNode':
         """
-        Solution: 
+        Solution: binary tree
         """
         if root is None or root is p or root is q:
             return root
