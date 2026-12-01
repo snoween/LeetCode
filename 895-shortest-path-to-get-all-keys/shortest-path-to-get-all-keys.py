@@ -56,7 +56,6 @@ class Solution:
                         next_keys[index] = 1
                     
                     next_state = (new_r, new_c, tuple(next_keys))
-            
                     if next_state not in visited:
                         queue.append(next_state)
                         visited.add(next_state)
