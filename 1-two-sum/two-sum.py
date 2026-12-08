@@ -1,12 +1,17 @@
 class Solution:
     def twoSum(self, nums: list[int], target: int) -> list[int]:
         """
-        - Check if the difference between target and nums[i] in dict or not
+        Solution: use a dictionary to store a pair of num - idx
+        - Find if the difference between target and curr_num in set or not
+        -> if in the set: return the 2 indices
+        - Time comp: O(N)
+        - Space comp: O(N) for set, O(1) for output
         """
-        seen = defaultdict(int)
-
+        visited = defaultdict(int)
+        
         for i, num in enumerate(nums):
             diff = target - num
-            if diff in seen:
-                return [i, seen[diff]]
-            seen[num] = i
+            if diff in visited:
+                return [visited[diff], i]
+            visited[num] = i
+            
