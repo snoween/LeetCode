@@ -10,7 +10,7 @@ class Solution:
         -> if not -> return False
         - loop till the end and see no problems -> return True
         - Time comp: O(N)
-        - Space comp: O(1)
+        - Space comp: O(N)
         """
         pairs = {')': '(', '}': '{', ']': '['}
         stack = []
