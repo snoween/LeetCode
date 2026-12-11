@@ -16,10 +16,8 @@ class Solution:
         def dp(index: int) -> int:
             if index < 0:
                 return 0
-            
             if index not in memo:
                 memo[index] = max(nums[index] + dp(index - 2), dp(index - 1))
-            
             return memo[index]
         
         return dp(len(nums) - 1)
