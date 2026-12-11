@@ -11,25 +11,17 @@ class Solution:
         -> Or rob from house 0 -> n - 1
         -> get the max amount from the 2 methods
         """
-        memo1 = {}
         n = len(nums)
         if n == 1:
             return nums[0]
         # dp for house 0 -> n - 2
-        def dp(index):
-            if index < 0:
+        def dp(left, index, memo = None):
+            if memo is None:
+                memo = {}
+            if index < left:
                 return 0
-            if index not in memo1:
-                memo1[index] = max(nums[index] + dp(index - 2), dp(index - 1))
-            return memo1[index]
-        
-        # dp for house 1 -> n - 1
-        memo2 = {}
-        def dp2(index):
-            if index < 1:
-                return 0
-            if index not in memo2:
-                memo2[index] = max(nums[index] + dp2(index - 2), dp2(index - 1))
-            return memo2[index]
+            if index not in memo:
+                memo[index] = max(nums[index] + dp(left, index - 2, memo), dp(left, index - 1, memo))
+            return memo[index]
 
-        return max(dp(n - 2), dp2(n - 1))
+        return max(dp(0, n - 2, None), dp(1, n - 1, None))
