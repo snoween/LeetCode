@@ -23,6 +23,7 @@ class Solution:
                 memo1[index] = max(nums[index] + dp(index - 2), dp(index - 1))
             return memo1[index]
         
+        # dp for house 1 -> n - 1
         memo2 = {}
         def dp2(index):
             if index < 1:
@@ -30,5 +31,5 @@ class Solution:
             if index not in memo2:
                 memo2[index] = max(nums[index] + dp2(index - 2), dp2(index - 1))
             return memo2[index]
-            
+
         return max(dp(n - 2), dp2(n - 1))
