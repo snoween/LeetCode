@@ -1,9 +1,9 @@
 class Solution:
     def checkIfPangram(self, sentence: str) -> bool:
-        alphabet = set(num for num in range(26))
+        alphabet = set()
         for char in sentence:
             val = ord(char) - ord('a')
-            if val in alphabet:
-                alphabet.remove(val)
+            if val not in alphabet:
+                alphabet.add(val)
         
-        return not alphabet
+        return len(alphabet) == 26
