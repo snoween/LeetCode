@@ -7,21 +7,22 @@ class Solution:
         If not: amount = house[i - 1]
         - If i == n - 1: we cannot work with the solution that robbed the house[0]
         - If rob house[0] -> cannot rob house[n - 1]
-        -> So we can choose rob from house 1 -> n - 2
-        -> Or rob from house 0 -> n - 1
+        -> So we can choose rob from house 1 -> n - 1
+        -> Or rob from house 0 -> n - 2
         -> get the max amount from the 2 methods
         """
         n = len(nums)
         if n == 1:
             return nums[0]
-        # dp for house 0 -> n - 2
-        def dp(start, index, memo = None):
-            if memo is None:
-                memo = {}
-            if index < start:
-                return 0
-            if index not in memo:
-                memo[index] = max(nums[index] + dp(start, index - 2, memo), dp(start, index - 1, memo))
-            return memo[index]
+        
+        def rob(left: int, right: int) -> int:
+            memo = {}
+            def dp(right):
+                if right < left:
+                    return 0
+                if right not in memo:
+                    memo[right] = max(nums[right] + dp(right - 2), dp(right - 1))
+                return memo[right]
+            return dp(right)
 
-        return max(dp(0, n - 2, None), dp(1, n - 1, None))
+        return max(rob(0, n - 2), rob(1, n - 1))
