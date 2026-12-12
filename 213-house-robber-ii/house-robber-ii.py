@@ -15,13 +15,13 @@ class Solution:
         if n == 1:
             return nums[0]
         # dp for house 0 -> n - 2
-        def dp(left, index, memo = None):
+        def dp(start, index, memo = None):
             if memo is None:
                 memo = {}
-            if index < left:
+            if index < start:
                 return 0
             if index not in memo:
-                memo[index] = max(nums[index] + dp(left, index - 2, memo), dp(left, index - 1, memo))
+                memo[index] = max(nums[index] + dp(start, index - 2, memo), dp(start, index - 1, memo))
             return memo[index]
 
         return max(dp(0, n - 2, None), dp(1, n - 1, None))
