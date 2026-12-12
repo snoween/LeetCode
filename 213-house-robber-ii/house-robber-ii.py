@@ -1,7 +1,7 @@
 class Solution:
     def rob(self, nums: list[int]) -> int:
         """
-        Solution: DP
+        Solution: DP - top down
         - At each i-th house, we have 2 decisions:
         If rob: amount = nums[i] + house[i - 2]
         If not: amount = house[i - 1]
