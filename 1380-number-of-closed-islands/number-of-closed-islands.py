@@ -8,11 +8,9 @@ class Solution:
         """
         rows, cols = len(grid), len(grid[0])
         DIRS = [(-1, 0), (1, 0), (0, -1), (0, 1)]
-        visited = set()
 
         def bfs(r: int, c: int) -> bool:
             stack = [[r, c]]
-            visited.add((r, c))
             is_island = True
 
             while stack:
@@ -27,16 +25,16 @@ class Solution:
                     if not (0 <= nx < rows and 0 <= ny < cols):
                         continue
                     
-                    if grid[nx][ny] == 0 and (nx, ny) not in visited:
+                    if grid[nx][ny] == 0:
                         stack.append([nx, ny])
-                        visited.add((nx, ny))
+                        grid[nx][ny] = 1
             
             return is_island
         
         count = 0
         for r in range(rows):
             for c in range(cols):
-                if (r, c) not in visited and grid[r][c] == 0:
+                if grid[r][c] == 0:
                     count += bfs(r, c)
         
         return count
