@@ -4,7 +4,7 @@ class Solution:
         Solution: BFS
         - Check if that is a closed island, which means no 0-cell on the edges
         - Time comp: O(MxN)
-        - Spcae comp: O(MxN)
+        - Spcae comp: O(1)
         """
         rows, cols = len(grid), len(grid[0])
         DIRS = [(-1, 0), (1, 0), (0, -1), (0, 1)]
