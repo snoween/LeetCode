@@ -19,9 +19,8 @@ class Solution:
                 
                 if total < 2 or total > 3:
                     coor[(i, j)] &= 0
-                if 2 <= total <= 3:
-                    if total == 3 and cell == 0:
-                        coor[(i, j)] = 1
+                if total == 3 and cell == 0:
+                    coor[(i, j)] = 1
         
         for key, val in coor.items():
             r, c = key
