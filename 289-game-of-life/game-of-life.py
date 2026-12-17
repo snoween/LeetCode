@@ -17,16 +17,11 @@ class Solution:
                         continue
                     total += board[nx][ny]
                 
-                dead = 8 - total
-                if total < 2:
+                if total < 2 or total > 3:
                     coor[(i, j)] &= 0
                 if 2 <= total <= 3:
-                    if cell == 1:
-                        continue
-                    elif total == 3 and cell == 0:
+                    if total == 3 and cell == 0:
                         coor[(i, j)] = 1
-                if total > 3:
-                    coor[(i, j)] = 0
         
         for key, val in coor.items():
             r, c = key
