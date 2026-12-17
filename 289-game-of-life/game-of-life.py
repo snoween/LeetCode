@@ -17,8 +17,8 @@ class Solution:
                         continue
                     total += board[nx][ny]
                 
-                if total < 2 or total > 3:
-                    coor[(i, j)] &= 0
+                if total not in range(2, 4):
+                    coor[(i, j)] = 0
                 if total == 3 and cell == 0:
                     coor[(i, j)] = 1
         
