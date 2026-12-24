@@ -1,25 +1,19 @@
 class Solution:
     def reverse(self, x: int) -> int:
-        digits = []
-        temp = x
-        if x < 0:
-            temp = -x
-        
-        digits = []
-        while temp > 0:
-            num = temp % 10
-            temp = temp // 10
-            digits.append(num)
-        
-        reversed_num = 0
-        tenth = 1
-        while digits:
-            num = digits.pop()
-            reversed_num += num * tenth
-            if reversed_num not in range(-2 ** 31, 2 ** 31):
+        sign = -1 if x < 0 else 1
+        min_int, max_int = -(2**31), 2**31 - 1
+        limit = (2**31) if sign == -1 else (2**31 - 1)
+        temp = abs(x)
+
+        result = 0
+        while temp != 0:
+            digit = temp % 10
+            temp //= 10
+
+            if result > limit // 10 or (result == limit // 10 and digit > limit % 10):
                 return 0
-            tenth *= 10
-        
-        
-        
-        return reversed_num if x > 0 else -reversed_num
+
+            result = result * 10 + digit
+
+        result *= sign
+        return result if min_int <= result <= max_int else 0
